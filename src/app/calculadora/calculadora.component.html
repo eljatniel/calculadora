@@ -1,0 +1,38 @@
+<main class="page">
+  <section class="calculator" aria-labelledby="calculator-title">
+    <header class="calculator__header">
+      <p class="eyebrow">CÁLCULO SENCILLO</p>
+      <h1 id="calculator-title">Calculadora</h1>
+    </header>
+
+    <output
+      class="display"
+      [class.display--error]="calculadora.pantalla().startsWith('No se puede')"
+      aria-live="polite"
+      aria-atomic="true"
+      aria-label="Pantalla de la calculadora"
+    >{{ calculadora.pantalla() }}</output>
+
+    <div class="keypad" aria-label="Teclado de la calculadora">
+      <button class="key key--clear" type="button" (click)="calculadora.limpiar()" aria-label="Borrar todo">C</button>
+      <button class="key key--operator" type="button" (click)="seleccionarOperador('÷')" aria-label="Dividir">÷</button>
+      <button class="key key--operator" type="button" (click)="seleccionarOperador('×')" aria-label="Multiplicar">×</button>
+      <button class="key key--operator" type="button" (click)="seleccionarOperador('−')" aria-label="Restar">−</button>
+
+      <button class="key" type="button" (click)="ingresarDigito('7')">7</button>
+      <button class="key" type="button" (click)="ingresarDigito('8')">8</button>
+      <button class="key" type="button" (click)="ingresarDigito('9')">9</button>
+      <button class="key key--operator" type="button" (click)="seleccionarOperador('+')" aria-label="Sumar">+</button>
+
+      <button class="key" type="button" (click)="ingresarDigito('4')">4</button>
+      <button class="key" type="button" (click)="ingresarDigito('5')">5</button>
+      <button class="key" type="button" (click)="ingresarDigito('6')">6</button>
+      <button class="key key--equals" type="button" (click)="calculadora.calcular()" aria-label="Resultado">=</button>
+
+      <button class="key" type="button" (click)="ingresarDigito('1')">1</button>
+      <button class="key" type="button" (click)="ingresarDigito('2')">2</button>
+      <button class="key" type="button" (click)="ingresarDigito('3')">3</button>
+      <button class="key key--zero" type="button" (click)="ingresarDigito('0')">0</button>
+    </div>
+  </section>
+</main>
